@@ -1,7 +1,6 @@
 export const profile = {
   name: 'Darien Suarez Perez',
-  role: 'Computer Science Graduate · Backend & Security',
-  location: 'West Palm Beach, FL',
+  role: 'Computer Science Graduate · Software Engineer',  location: 'West Palm Beach, FL',
   email: 'suarez011115@gmail.com',
   github: 'https://github.com/dsuar01',
   linkedin: 'https://www.linkedin.com/in/darien-suarez-perez-0a0575255',
