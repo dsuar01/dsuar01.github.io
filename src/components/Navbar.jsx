@@ -10,8 +10,26 @@ const links = [
   { label: 'Contact', href: '#contact' },
 ]
 
+function getSavedTheme() {
+  try {
+    return localStorage.getItem('theme') || 'dark'
+  } catch {
+    return 'dark'
+  }
+}
+
 function Navbar() {
   const [active, setActive] = useState('')
+  const [theme, setTheme] = useState(getSavedTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      // if the browser blocks storage, the theme still works for this visit
+    }
+  }, [theme])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -48,6 +66,13 @@ function Navbar() {
           </li>
         ))}
       </ul>
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      >
+        theme: {theme}
+      </button>
     </nav>
   )
 }

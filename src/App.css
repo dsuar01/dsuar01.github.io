@@ -32,7 +32,7 @@ h2::after {
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  background: rgba(13, 27, 42, 0.8);
+  background: var(--nav-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -378,4 +378,20 @@ h2::after {
 .copy-btn.copied {
   color: var(--ok);
   border-color: var(--ok);
+}
+
+.theme-toggle {
+  padding: 6px 12px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }

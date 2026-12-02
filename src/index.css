@@ -1,4 +1,5 @@
 :root {
+  --nav-bg: rgba(13, 27, 42, 0.8);
   --bg: #0d1b2a;
   --surface: #15263d;
   --text: #ede9f6;
@@ -9,6 +10,16 @@
 
   font-family: 'Sora', system-ui, sans-serif;
   line-height: 1.6;
+}
+:root[data-theme='light'] {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #13213a;
+  --muted: #5a6b85;
+  --accent: #e8692a;
+  --ok: #1f9d6b;
+  --border: #d8e0ec;
+  --nav-bg: rgba(245, 247, 251, 0.85);
 }
 
 * {
