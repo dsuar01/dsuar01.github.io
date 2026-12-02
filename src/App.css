@@ -380,6 +380,11 @@ h2::after {
   border-color: var(--ok);
 }
 
+.copy-btn.failed {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
 .theme-toggle {
   padding: 6px 12px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;

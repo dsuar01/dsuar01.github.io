@@ -3,13 +3,23 @@ import { profile } from '../data'
 import SectionTitle from './SectionTitle'
 
 function Contact() {
-  const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState('idle')
+
+  const labels = {
+    idle: 'Copy',
+    copied: '201 Created',
+    failed: '500 Error',
+  }
 
   async function copyEmail() {
+  try {
     await navigator.clipboard.writeText(profile.email)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    setStatus('copied')
+  } catch {
+    setStatus('failed')
   }
+  setTimeout(() => setStatus('idle'), 2000)
+}
 
   return (
     <section id="contact">
@@ -21,9 +31,9 @@ function Contact() {
           <button
             type="button"
             onClick={copyEmail}
-            className={copied ? 'copy-btn copied' : 'copy-btn'}
+            className={`copy-btn ${status}`}
           >
-            {copied ? '201 Created' : 'Copy'}
+            {labels[status]}
           </button>
         </li>
         <li>
